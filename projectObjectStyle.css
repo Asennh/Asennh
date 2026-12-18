@@ -34,7 +34,7 @@ html
     flex-wrap: wrap;
     background-color: #1d368a41;
     border-radius: .5em;
-    padding: 1em;
+    padding: 2em;
 }
 
 .project-object{
@@ -46,13 +46,26 @@ html
 .project-object-hero-container{
     width: 100%;
     position: relative;
+    transition: border-color 0.3s ease, transform 0.3s ease;
+    border: 2px solid transparent;
+}
+
+.project-object-hero-bg img{
+    width: 100%;
+    display: block;
+}
+
+.project-object-hero-container:hover
+{
+    transform: scale(1.05);
+    border-color: white;
 }
 
 .project-object-title-container{
     width: 100%;
     background-color: #00000098;
     position: absolute;
-    bottom: 5px;
+    bottom: 0.1px;
 }
 
 .project-object-title{
@@ -82,4 +95,8 @@ html
 .project-object-contrib ul{
     padding-left: 0;
     list-style-position: inside;
+}
+
+.spacer{
+    padding: 1em;
 }
