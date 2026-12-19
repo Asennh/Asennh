@@ -1,188 +1,581 @@
-/*Font import*/
-@import url("https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap");
-@import url("https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&family=Smooch+Sans:wght@100..900&display=swap");
+/* =========================================
+   FONT IMPORTS
+========================================= */
 
-/*Variables are defined with -- followed by name. These can be referenced anywhere in the file using the var(variableName) functionality*/
-:root
-{
+@import url("https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;600;700;800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700;900&display=swap");
+
+
+/* =========================================
+   GLOBAL VARIABLES
+========================================= */
+
+:root {
+    /* Base colors */
     --base-color: #ffffff;
-    --text-color: #000000;
+    --text-color: #202027;
+
+    /* Primary colors */
     --primary-color: #ffc06e;
-    --secondary-color: #8D8DFF;
-    --color-1: #F9F6F3;
-    --color-2: #F3F7F9;
-    --color-3: #F6F3F9;
+    --secondary-color: #8d8dff;
+
+    /* Background colors */
+    --color-1: #f9f6f3;
+    --color-2: #f3f7f9;
+    --color-3: #f6f3f9;
+
+    /* Additional UI colors */
+    --accent-dark: #5372f0;
+    --muted-color: #6b6b78;
+    --border-color: #e5e2e8;
+
+    /* Shadows */
+    --shadow-small: 0 2px 8px rgba(0, 0, 0, 0.06);
+    --shadow-medium: 0 8px 20px rgba(0, 0, 0, 0.10);
+    --shadow-large: 0 12px 30px rgba(0, 0, 0, 0.14);
+
+    /* Rounded corners */
+    --radius-small: 0.5rem;
+    --radius-medium: 0.75rem;
+    --radius-large: 1rem;
+
+    /* Layout */
+    --content-width: 1100px;
 }
 
-*
-{
+
+/* =========================================
+   GLOBAL RESET
+========================================= */
+
+* {
     margin: 0;
     padding: 0;
-    box-sizing: 0;
+    box-sizing: border-box;
 }
 
-html
-{
+html {
+    scroll-behavior: smooth;
     font-family: Roboto, 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     color: var(--text-color);
 }
 
-body{
-    padding: 1em;
-    background-color: var(--base-color);
+body {
+    background-color: var(--color-3);
+    line-height: 1.6;
 }
 
-h1, h2, h3
-{
-    font-family: Smooch Sans, 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+img {
+    display: block;
+    max-width: 100%;
 }
 
-/*Since this is just classified as "nav" it will customize ALL nav objects in the directory. To customize one separetely, use a class.*/
-nav
-{
-    /*Sets the margins in top, right, bottom, left order*/
-    margin: 1em auto 3em auto;
-    /*min(maximum pixel size, max percentage of the screen) -> nav bar can now grow to max 1k pixels but never larger than the screensize*/
-    width: min(1000px, 100%);
+h1, h2, h3 {
+    font-family: Merriweather, 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.25;
+    font-weight: 700;
 }
 
-/*Adding keywords to the end of another keyword like "nav" it will again modify ALL the content that matches these descriptions. In this case it will modify ALL unordered lists that are located inside of a <nav> module*/
-nav ul
-{
+a {
+    color: inherit;
+}
+
+
+/* =========================================
+   NAVIGATION
+========================================= */
+
+nav {
+    margin: 0 auto;
+    width: min(var(--content-width), 100%);
+}
+
+nav ul {
     display: flex;
     align-items: center;
-    list-style-type: none;
-    /*the em unit is a scalable measurement that is relative to the objects parents size*/
-    gap: 2em;
+    list-style: none;
+    gap: 2rem;
 }
 
-nav li:first-child
-{
+nav li:first-child {
     margin-right: auto;
-    font-family: Roboto, Smooch Sans;
-    font-weight: bold;
+    font-family: Roboto, sans-serif;
+    font-weight: 700;
+    font-size: 1.1rem;
 }
 
-nav a
-{
+nav a {
     text-decoration: none;
     color: var(--text-color);
+    font-weight: 500;
+    transition: color 0.2s ease;
 }
 
-nav a:hover
-{
+nav a:hover {
+    color: var(--accent-dark);
     text-decoration: underline;
+    text-underline-offset: 4px;
 }
 
-header, section
-{
-    margin: 2em auto;
-    width: min(75em, 100%);
-    background-color: var(--color-1);
-    padding: min(2em, 15%);
-    border-radius: 1em;
+header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background-color: rgba(249, 246, 243, 0.95);
+    backdrop-filter: blur(12px);
+    padding: 1.25rem min(2rem, 5%);
+    border-radius: 0 0 var(--radius-large) var(--radius-large);
+    box-shadow: var(--shadow-small);
 }
 
-/*This is for customizing classes, use .<class-name> to indicate the class*/
-.flex-container
-{
-    display:  flex;
-    justify-content: center;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 3em;
+
+/* =========================================
+   STACKED CONTAINER
+========================================= */
+
+.stacked-container {
+    display: grid;
+    place-items: center;
+    text-align: center;
+    gap: 1.5rem;
+    padding: 3rem 1.5rem 8rem;
 }
 
-header img{
-    /*Using a percent as a unit of measurement indicates the % amount of the objects container to fill. In this case, the <header>*/
+.stacked-container img {
     max-width: 100%;
-    border-radius: .2em;
+    border-radius: 50%;
     object-fit: cover;
     object-position: bottom;
 }
 
-.text-container
-{
-    /*flex(grow, shrink, prefered size)*/
-    flex: 0 1 15em;
+
+/* =========================================
+   COMPETENCIES SECTION
+========================================= */
+
+section#competencies {
+    background-color: var(--secondary-color);
+    padding: 4rem 2rem;
+}
+
+#competencies h1 {
+    max-width: var(--content-width);
+    margin: 0 auto;
+    padding: 0 1rem;
+}
+
+#competencies-container {
+    max-width: var(--content-width);
+    margin: 0 auto;
+    padding: 2.5rem 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4rem;
     justify-content: center;
 }
 
-.text-container h1
-{
-    /*rem means root em, or the fontsize of the root html element. So 5rem in this case would mean 5x the base em*/
-    font-size: 5rem;
+.competence {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
 }
 
-.text-container p
-{
-    margin: .75em 0 1m 0;
-    font-size:  1.25rem;
-    padding-bottom: .5em;
+.competence ul {
+    list-style: none;
+    display: inline-block;
+    padding: 0;
 }
 
-.cta-button
-{
+.competence ul img {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+}
+
+.competence ul li {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 1rem;
+}
+
+
+/* =========================================
+   FLEX CONTAINER
+========================================= */
+
+.flex-container {
+    background-color: var(--primary-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    padding: 5rem max(5%, calc((100% - var(--content-width)) / 2));
+    gap: 4rem;
+}
+
+.flex-container img {
+    max-width: 100%;
+    height: auto;
+    border-radius: var(--radius-medium);
+    box-shadow: var(--shadow-medium);
+}
+
+.text-container {
+    /* flex(grow, shrink, preferred size) */
+    flex: 0 1 45rem;
+    justify-content: center;
+}
+
+.text-container h1 {
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    margin-bottom: 1rem;
+}
+
+.text-container p {
+    margin: 0.75rem 0 1rem;
+    font-size: 1.125rem;
+    line-height: 1.8;
+    padding-bottom: 0.5rem;
+    color: #33333b;
+}
+
+
+/* =========================================
+   CALL TO ACTION BUTTONS
+========================================= */
+
+.cta-button {
     display: inline-block;
     text-decoration: none;
-    color: var(--base-color);
-    background-color: var(--primary-color);
-    padding: .75em 1.25em;
-    border-radius: .5em;
+    color: var(--text-color);
+    background-color: var(--base-color);
+    padding: 0.85rem 1.5rem;
+    border-radius: var(--radius-small);
     font-weight: 600;
+    box-shadow: var(--shadow-small);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.secondary
-{
+.cta-button:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-medium);
+}
+
+.cta-button.secondary {
     background-color: var(--secondary-color);
+    color: var(--base-color);
 }
 
-section
-{
-    padding: 3em min(2em 15%);
-    background-color: var(--color-2);
-    text-align: center;
+
+/* =========================================
+   MY WORK SECTION
+========================================= */
+
+#my-work {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 4rem 1rem;
+
+    background: linear-gradient(
+        135deg,
+        var(--secondary-color),
+        var(--primary-color)
+    );
 }
 
-section h2
-{
-    font-size: 3em;
+
+/* =========================================
+   PROJECT CARDS / SWIPER
+========================================= */
+
+.card-wrapper {
+    width: min(100%, 1100px);
+    margin: 0 auto 2rem;
+    padding: 20px 10px;
+    overflow: hidden;
 }
 
-section p{
-    margin-top: 1em;
-    font-size: 1.25rem;
+.card-list .card-item {
+    list-style: none;
 }
 
-section#my-work
-{
-    background-color: var(--color-3);
-}
-
-.grid-container
-{
-    margin-top: 3em;
-    margin-bottom: 3em;
-    display: grid;
-    width: 100%;
-    grid-template-columns: repeat(4, 1fr);
-    grid-template-rows: 1fr, 1fr;
-    grid-template-areas: 
-    "img-1 img-1 img-2 img-3"
-    "img-1 img-1 img-4 img-5";
-    gap: 1em;
-}
-
-.grid-container img
-{
+.card-list .card-item .card-link {
+    user-select: none;
+    display: block;
     height: 100%;
-    width: 50%;
-    border-radius: .5em;
-    transition: 100ms ease;
+    background-color: var(--base-color);
+    padding: 18px;
+    border-radius: var(--radius-large);
+    text-decoration: none;
+    border: 2px solid transparent;
+    box-shadow: var(--shadow-medium);
+
+    transition:
+        transform 0.25s ease,
+        border-color 0.25s ease,
+        box-shadow 0.25s ease;
 }
 
-.grid-container img:hover
-{
-    scale: 1.05;
+.card-list .card-item .card-link:active {
+    cursor: grabbing;
 }
 
+.card-list .card-item .card-link:hover {
+    border-color: var(--accent-dark);
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-large);
+}
+
+.card-list .card-link .card-img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: var(--radius-medium);
+}
+
+.card-list .card-link .badge {
+    display: inline-block;
+    color: #55401f;
+    padding: 0.45rem 1rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin: 1rem 0;
+    background: var(--primary-color);
+    width: fit-content;
+    border-radius: 50px;
+}
+
+/* Role badges */
+
+.card-list .card-link .badge.programmer {
+    color: #2456a6;
+    background: #e0edff;
+}
+
+.card-list .card-link .badge.project-leader {
+    color: #26734d;
+    background: #dcf5e7;
+}
+
+.card-list .card-link .badge.customer-contact {
+    color: #985b16;
+    background: #fff0d6;
+}
+
+/* Technology badges */
+
+.card-list .card-link .badge.tech.unity {
+    color: #414141;
+    background: #e8e8e8;
+}
+
+.card-list .card-link .badge.tech.unreal-engine {
+    color: #57438e;
+    background: #eee8ff;
+}
+
+.card-list .card-link .card-title {
+    font-size: 1.2rem;
+    color: var(--text-color);
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+/* Card interaction button */
+
+.card-list .card-link .card-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    height: 38px;
+    width: 38px;
+
+    color: var(--accent-dark);
+    border-radius: 50%;
+    margin: 1.5rem 0 0.5rem;
+
+    background: none;
+    cursor: pointer;
+    border: 2px solid var(--accent-dark);
+
+    transform: rotate(-45deg);
+    transition:
+        transform 0.3s ease,
+        color 0.3s ease,
+        background-color 0.3s ease;
+}
+
+.card-list .card-link:hover .card-button {
+    color: var(--base-color);
+    background: var(--accent-dark);
+    transform: rotate(0deg);
+}
+
+/* Swiper navigation */
+
+.card-wrapper .swiper-slide-button {
+    color: var(--accent-dark);
+    margin-top: -35px;
+    transition: color 0.2s ease;
+}
+
+.card-wrapper .swiper-slide-button:hover {
+    color: var(--text-color);
+}
+
+
+/* =========================================
+   FOOTER
+========================================= */
+
+footer nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+
+    background-color: var(--secondary-color);
+    padding: 2rem min(2rem, 5%);
+    width: 100%;
+    gap: 3rem;
+}
+
+.footer-object {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+}
+
+.footer-object img {
+    transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+#socials img:hover {
+    transform: scale(1.08);
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3));
+}
+
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media screen and (max-width: 768px) {
+
+    /* Navigation */
+
+    nav ul {
+        gap: 1rem;
+        flex-wrap: wrap;
+    }
+
+    header {
+        padding: 1rem;
+    }
+
+    /* Stacked container */
+
+    .stacked-container {
+        padding: 3rem 1rem 5rem;
+    }
+
+    /* Competencies */
+
+    #competencies-container {
+        gap: 2.5rem;
+        justify-content: flex-start;
+    }
+
+    /* Main content */
+
+    .flex-container {
+        flex-direction: column;
+        padding: 3rem 1.5rem;
+        gap: 2rem;
+    }
+
+    .text-container {
+        flex: 1 1 auto;
+        width: 100%;
+    }
+
+    .text-container h1 {
+        font-size: clamp(2.25rem, 8vw, 3.5rem);
+    }
+
+    /* Project cards */
+
+    .card-wrapper {
+        margin: 0 10px 1.5rem;
+        width: calc(100% - 20px);
+    }
+
+    .card-wrapper .swiper-slide-button {
+        display: none;
+    }
+
+    /* Footer */
+
+    footer nav {
+        flex-direction: column;
+        gap: 2rem;
+    }
+
+    .footer-object {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+}
+
+
+/* =========================================
+   SMALL MOBILE SCREENS
+========================================= */
+
+@media screen and (max-width: 480px) {
+
+    nav ul {
+        gap: 0.75rem;
+        font-size: 0.9rem;
+    }
+
+    .text-container h1 {
+        font-size: 2.25rem;
+    }
+
+    .text-container p {
+        font-size: 1rem;
+    }
+
+    section#competencies {
+        padding: 3rem 1rem;
+    }
+
+    #my-work {
+        padding: 3rem 0.5rem;
+    }
+
+    .card-list .card-item .card-link {
+        padding: 12px;
+    }
+}
+
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+}

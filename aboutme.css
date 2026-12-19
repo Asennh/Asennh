@@ -1,0 +1,46 @@
+/*Font import*/
+@import url("https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&family=Smooch+Sans:wght@100..900&display=swap");
+
+/*Variables are defined with -- followed by name. These can be referenced anywhere in the file using the var(variableName) functionality*/
+:root
+{
+    --base-color: #ffffff;
+    --text-color: #000000;
+    --primary-color: #ffc06e;
+    --secondary-color: #8D8DFF;
+    --color-1: #F9F6F3;
+    --color-2: #F3F7F9;
+    --color-3: #F6F3F9;
+}
+*
+{
+    margin: 0;
+    padding: 0;
+    box-sizing: 0;
+}
+html
+{
+    font-family: Roboto, 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: var(--text-color);
+}
+
+body{
+    background-color: var(--color-3);
+    gap: 10em;
+}
+
+h1, h2, h3
+{
+    font-family: Smooch Sans, 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+button
+{
+    display: inline-block;
+    text-decoration: none;
+    color: var(--base-color);
+    background-color: var(--primary-color);
+    padding: .75em 1.25em;
+    border-radius: .5em;
+    font-weight: 600;
+}

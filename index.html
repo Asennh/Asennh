@@ -3,54 +3,172 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width= , initial-scale=1.0">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20,400,0,0&icon_names=arrow_forward" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css"/>
+  <link rel="stylesheet" href="indexScript.js">
+
   <title>Hannes Nilsson Porfolio</title>
   <link rel="stylesheet" type="" href="style.css">
+
 </head>
 <body>
-  <header>
-    <nav>
-      <ul>
-        <!--A refers to a link, href is the target and the text is the clickable text. # provides a link to a object with the same ID somewhere on the same page-->
-        <li><a href="AboutMe.html">Link to about me</a></li>
-        <li><a href="AboutMe.html">Link to about me</a></li>
-        <li><a href="#my-work">my stuff</a></li>
-        <li><a href="AboutMe.html">Link to about me</a></li>
-      </ul>
-    </nav>
-    <div class="flex-container">
-      <img height="200px" width=" 150px" src="Assets\Images\Debug\BackgroundTest.png">
-      <div class="text-container">
-        <h1>This is me!</h1>
-        <p>lotta text</p>
-        <!--Objects can have multiple classes define this by putting a space between class names.
-        Here the first button is of the class <cta-button> and the second is of the classes <cta-button> and <secondary> This lets it get styling from both classes in the css stylesheet.-->
-        <a href="#my-work" class="cta-button">My stuff!</a>
-        <a href="#my-work" class="cta-button secondary">more stuff!</a>
+  <section id="landing">
+    <header>
+      <nav>
+        <ul>
+          <!--A refers to a link, href is the target and the text is the clickable text. # provides a link to a object with the same ID somewhere on the same page-->
+          <li><a href="#landing">Start</a></li>
+          <li><a href="#about-me">More about me</a></li>
+          <li><a href="#my-work">Projects</a></li>
+        </ul>
+      </nav>
+    </header>
+    <section>
+      <div class="stacked-container">
+        <img height="300px" width="300px" src="Assets\Images\ZoomedProfilePicture.jpg">
+        <div class="text-container">
+          <h1>Hello!</h1>
+          <h1>I'm Hannes Nilsson!</h1>
+          <p>Game designer and programmer</p>
+          <!--Objects can have multiple classes define this by putting a space between class names.
+          Here the first button is of the class <cta-button> and the second is of the classes <cta-button> and <secondary> This lets it get styling from both classes in the css stylesheet.-->
+        </div>
       </div>
-    </div>
-  </header>
-
-  <section>
-    <div class="flex-container">
-      <div class="text-container">
-        <h2>Text</h2>
-        <p>bread text</p>        
+    </section>
+  </section>
+  <section id="competencies">
+    <h1>Things I work with</h1>
+    <div id="competencies-container">
+      <div class="competence">
+        <h2>Languages</h2>
+        <ul>
+          <li><img src="Assets\Icons\c-sharp.png" alt=""><p>C#</p></li>
+          <li><img src="Assets\Icons\c-.png" alt=""><p>C++</p></li>
+          <li><img src="Assets\Icons\python.png" alt=""><p>Python</p></li>
+          <li><img src="Assets\Icons\blueprint.png" alt=""><p>UE Blueprint</p></li>
+          <li><img src="Assets\Icons\html.png" alt=""><p>HTML</p></li>
+          <li><img src="Assets\Icons\text.png" alt=""><p>CSS</p></li>     
+          <li><img src="Assets\Icons\java.png" alt=""><p>Java Script</p></li>         
+        </ul>
       </div>
-      <img height="200px" width="150px" src="Assets\Images\Debug\BackgroundTest.png">
+      <div class="competence">
+        <h2>Tech</h2>
+        <ul>
+          <li><img src="Assets\Icons\unity.png" alt=""><p>Unity</p></li>
+          <li><img src="Assets\Icons\ue5.png" alt=""><p>Unreal Engine</p></li>
+          <li><img src="Assets\Icons\godot.png" alt=""><p>Godot</p></li>
+          <li><img src="Assets\Icons\Blender.png" alt=""><p>Blender</p></li>
+          <li><img src="Assets\Icons\github.png" alt=""><p>Git</p></li>
+          <li><img src="Assets\Icons\reaper.png" alt=""><p>Reaper</p></li>
+        </ul>
+      </div>
+      <div class="competence">
+        <h2>Others</h2>
+        <ul style="list-style-image: url(Assets\Images\github.png)">
+          <li><img src="Assets\Icons\game-controller.png" alt=""><p>Game Design</p></li>
+          <li><img src="Assets\Icons\prototype.png" alt=""><p>Prototyping</p></li>
+          <li><img src="Assets\Icons\projectManaging.png" alt=""><p>Project Management</p></li>
+          <li><img src="Assets\Icons\leadership.png" alt=""><p>Leadership</p></li>
+        </ul>
+      </div>
     </div>
   </section>
 
+  <section id="about-me">
+    <div class="flex-container">
+      <img height="350px" width="300px" src="Assets\Images\AboutMeImg.jpg">
+      <div class="text-container">
+        <h2>Who am I?</h2>
+        <p>I’m a 28  year old that graduated from culinary school and worked for eight years in that field before deciding to move on with my life and am now a game developer with a focus on programming and game design. I’m a quick learner with a high tolerance for stress and high tempo work environments.<br><br>
+
+        My goal when creating games is to always provide an experience that feels good to interact with, systems that interact well together and provide the user ways to express themselves through their gameplay style as well as providing an overall satisfying experience.<br><br>
+
+        In my free time I spend a lot of time working on personal game projects, playing/coaching volleyball and driving motorcycles as often as I can.
+        </p>        
+      </div>
+    </div>
+  </section>
   <!--Setting Id's lets us find and reference these sections or objects in other parts of our code.-->
   <section id="my-work">
-    <h2>Some of my work</h2>
-    <div class="grid-container">
-      <img style="grid-area: img-1" src="Assets\Images\Debug\BackgroundTest.png">
-      <img style="grid-area: img-2" src="Assets\Images\Debug\BackgroundTest.png">
-      <img style="grid-area: img-3" src="Assets\Images\Debug\BackgroundTest.png">
-      <img style="grid-area: img-4" src="Assets\Images\Debug\BackgroundTest.png">
-      <img style="grid-area: img-5" src="Assets\Images\Debug\BackgroundTest.png">
+      <h2>Some of my work</h2>
     </div>
-    <a href="https://www.github.com/Asennh" class="cta-button">More here!</a>
+    <div class="card-container swiper">
+      <div class="card-wrapper">
+        <ul class="card-list swiper-wrapper">
+
+          <li class="card-item swiper-slide">
+            <a href="" class="card-link">
+            <img src="Assets\Images\Debug\BackgroundTest.png" alt=""  class="card-img">
+            <p class="badge programmer">Programmer</p>
+            <h2 class="card-title">Lorem ipsum dolor sit amet consectetur adipiscing elit. Dolor sit amet consectetur adipiscing elit quisque faucibus.</h2>
+            <button class="card-button material-symbols-rounded">
+            arrow_forward</button>
+            </a>
+          </li>
+
+          <li class="card-item swiper-slide">
+            <a href="" class="card-link">
+            <img src="Assets\Images\Debug\BackgroundTest.png" alt=""  class="card-img">
+            <p class="badge project-leader">Project Leader</p>
+            <h2 class="card-title">Lorem ipsum dolor sit amet consectetur adipiscing elit. Dolor sit amet consectetur adipiscing elit quisque faucibus.</h2>
+            <button class="card-button material-symbols-rounded">
+            arrow_forward</button>
+            </a>
+          </li>
+
+          <li class="card-item swiper-slide">
+            <a href="" class="card-link">
+            <img src="Assets\Images\Debug\BackgroundTest.png" alt=""  class="card-img">
+            <p class="badge customer-contact">Customer Contact</p>
+            <h2 class="card-title">Lorem ipsum dolor sit amet consectetur adipiscing elit. Dolor sit amet consectetur adipiscing elit quisque faucibus.</h2>
+            <button class="card-button material-symbols-rounded">
+            arrow_forward</button>
+            </a>
+          </li>
+
+          <li class="card-item swiper-slide">
+            <a href="" class="card-link">
+            <img src="Assets\Images\Debug\BackgroundTest.png" alt=""  class="card-img">
+            <p class="badge tech unity">Unity</p>
+            <h2 class="card-title">Lorem ipsum dolor sit amet consectetur adipiscing elit. Dolor sit amet consectetur adipiscing elit quisque faucibus.</h2>
+            <button class="card-button material-symbols-rounded">
+            arrow_forward</button>
+            </a>
+          </li>
+
+          <li class="card-item swiper-slide">
+            <a href="" class="card-link">
+            <img src="Assets\Images\Debug\BackgroundTest.png" alt=""  class="card-img">
+            <p class="badge tech unreal-engine">UE5</p>
+            <h2 class="card-title">Lorem ipsum dolor sit amet consectetur adipiscing elit. Dolor sit amet consectetur adipiscing elit quisque faucibus.</h2>
+            <button class="card-button material-symbols-rounded">
+            arrow_forward</button>
+            </a>
+          </li>
+        </ul>
+        
+        <div class="swiper-slide-button swiper-button-prev"></div>
+        <div class="swiper-slide-button swiper-button-next"></div>
+      </div>
+      </div>
   </section>
+  <footer>
+    <nav>
+      <div class="footer-object">
+          <ul id="socials">
+            <li> <a href="https://github.com/Asennh"><img src="Assets\Icons\github.png" width="50px" height="50px" alt=""></a></li>
+            <li> <a href="https://www.linkedin.com/in/hannes-nilsson-1b8bb4272/"><img src="Assets\Icons\linkedin.png" width="50px" height="50px" alt=""></a></li>
+          </ul>
+      </div>
+      <div class="footer-object">
+          <ul id="contact-info">
+            <li><p>Email: hannes.nilsson98@gmail.com</p></li>
+          </ul>
+      </div>
+    </nav>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
+  <script src="indexScript.js"></script>
 </body>
 </html>
